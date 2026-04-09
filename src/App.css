@@ -1,0 +1,250 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #111;
+  color: #eee;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+header {
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #a78bfa, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+header p {
+  color: #888;
+  font-size: 0.95rem;
+}
+
+/* --- Inputs row --- */
+.inputs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .inputs-row { grid-template-columns: 1fr; }
+}
+
+.drop-zone {
+  border: 2px dashed #444;
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+  min-height: 160px;
+  justify-content: center;
+  user-select: none;
+}
+
+.drop-zone:hover,
+.drop-zone.dragging {
+  border-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.05);
+}
+
+.drop-zone.has-image {
+  border-style: solid;
+  border-color: #555;
+  padding: 12px;
+}
+
+.drop-zone img {
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.drop-zone .drop-icon {
+  font-size: 2rem;
+  opacity: 0.4;
+}
+
+.drop-zone strong {
+  font-size: 1rem;
+  color: #ddd;
+}
+
+.drop-zone .hint {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.drop-zone .filename {
+  font-size: 0.8rem;
+  color: #888;
+  word-break: break-all;
+}
+
+.drop-zone .replace-hint {
+  font-size: 0.75rem;
+  color: #555;
+}
+
+/* --- Controls --- */
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.control-group {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #222;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.control-group-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.controls label span {
+  font-size: 0.82rem;
+  color: #888;
+}
+
+.controls label span strong {
+  color: #ccc;
+  font-weight: 500;
+}
+
+.controls label.checkbox-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-width: unset;
+}
+
+.controls label.checkbox-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #a78bfa;
+  cursor: pointer;
+}
+
+.controls label em.detected {
+  font-size: 0.72rem;
+  color: #a78bfa;
+  font-style: normal;
+}
+
+.controls select,
+.controls input[type="range"] {
+  background: #2a2a2a;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  color: #eee;
+  padding: 6px 10px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  width: 100%;
+}
+
+.controls input[type="range"] {
+  padding: 0;
+  accent-color: #a78bfa;
+}
+
+/* --- Output --- */
+.output-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.placeholder {
+  color: #555;
+  font-size: 0.95rem;
+  padding: 60px;
+  border: 1px dashed #333;
+  border-radius: 12px;
+  width: 100%;
+  text-align: center;
+}
+
+.spinner {
+  color: #a78bfa;
+  font-size: 0.95rem;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+canvas {
+  display: none;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+canvas.visible {
+  display: block;
+}
+
+.download-btn {
+  background: #a78bfa;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.download-btn:hover {
+  background: #8b5cf6;
+}
